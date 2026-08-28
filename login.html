@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
+
+>
+
+<title>Login Administrativo | Chuteira do Craque</title>
+
+<link
+    rel="icon"
+    href="chuteiradocraque.jpg"
+    type="image/jpeg"
+>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d4af37;
+    --gold-light: #f1d873;
+    --black: #050505;
+    --dark: #0d0d0d;
+    --border: #292929;
+    --white: #ffffff;
+    --muted: #777777;
+    --danger: #ff4d4d;
+    --success: #25d366;
+}
+
+body {
+
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    color: var(--white);
+
+    background:
+
+        radial-gradient(
+            circle at 0% 0%,
+            rgba(212,175,55,.13),
+            transparent 35%
+        ),
+
+        radial-gradient(
+            circle at 100% 100%,
+            rgba(212,175,55,.07),
+            transparent 35%
+        ),
+
+        linear-gradient(
+            135deg,
+            #030303,
+            #090909,
+            #030303
+        );
+}
+
+.login-box {
+
+    width: 100%;
+    max-width: 430px;
+
+    padding: 38px;
+
+    background:
+        rgba(13,13,13,.97);
+
+    border:
+        1px solid
+        rgba(212,175,55,.25);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 30px 90px
+        rgba(0,0,0,.65),
+
+        0 0 50px
+        rgba(212,175,55,.04);
+
+    animation:
+        aparecer .5s ease;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(15px)
+            scale(.98);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.logo img {
+
+    width: 95px;
+    height: 95px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border:
+        2px solid var(--gold);
+
+    box-shadow:
+        0 0 25px
+        rgba(212,175,55,.18),
+
+        0 0 60px
+        rgba(212,175,55,.07);
+}
+
+.logo h1 {
+
+    margin-top: 17px;
+
+    color: var(--gold);
+
+    font-size: 1.18rem;
+
+    font-weight: 900;
+
+    letter-spacing: 1.5px;
+}
+
+.logo p {
+
+    margin-top: 8px;
+
+    color: var(--muted);
+
+    font-size: .72rem;
+
+    letter-spacing: .5px;
+}
+
+.admin-badge {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-bottom: 25px;
+
+    padding: 10px 14px;
+
+    color: var(--gold);
+
+    background:
+        rgba(212,175,55,.06);
+
+    border:
+        1px solid
+        rgba(212,175,55,.18);
+
+    border-radius: 8px;
+
+    font-size: .7rem;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #cfcfcf;
+
+    font-size: .74rem;
+
+    font-weight: bold;
+}
+
+.field input {
+
+    width: 100%;
+
+    padding: 14px 15px;
+
+    color: white;
+
+    background:
+        #080808;
+
+    border:
+        1px solid #333;
+
+    border-radius: 9px;
+
+    outline: none;
+
+    font-size: .85rem;
+
+    transition: .25s;
+}
+
+.field input::placeholder {
+    color: #555;
+}
+
+.field input:focus {
+
+    border-color:
+        var(--gold);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(212,175,55,.07);
+}
+
+.btn {
+
+    width: 100%;
+
+    margin-top: 5px;
+
+    padding: 15px;
+
+    color: #000;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--gold-light),
+            var(--gold)
+        );
+
+    border: none;
+
+    border-radius: 9px;
+
+    cursor: pointer;
+
+    font-size: .8rem;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: .7px;
+
+    transition: .25s;
+}
+
+.btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 10px 30px
+        rgba(212,175,55,.18);
+}
+
+.btn:disabled {
+
+    opacity: .55;
+
+    cursor: not-allowed;
+
+    transform: none;
+}
+
+#mensagem {
+
+    display: none;
+
+    margin-bottom: 18px;
+
+    padding: 12px 14px;
+
+    border-radius: 8px;
+
+    font-size: .74rem;
+
+    font-weight: bold;
+
+    line-height: 1.4;
+}
+
+.erro {
+
+    display: block !important;
+
+    color: var(--danger);
+
+    background:
+        rgba(255,77,77,.07);
+
+    border:
+        1px solid
+        rgba(255,77,77,.2);
+}
+
+.sucesso {
+
+    display: block !important;
+
+    color: var(--success);
+
+    background:
+        rgba(37,211,102,.07);
+
+    border:
+        1px solid
+        rgba(37,211,102,.2);
+}
+
+.security-info {
+
+    margin-top: 20px;
+
+    padding-top: 18px;
+
+    border-top:
+        1px solid #202020;
+
+    color: #555;
+
+    text-align: center;
+
+    font-size: .63rem;
+
+    line-height: 1.6;
+}
+
+.security-info span {
+    color: #777;
+}
+
+.voltar {
+
+    display: block;
+
+    margin-top: 18px;
+
+    color: #555;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-size: .68rem;
+
+    transition: .25s;
+}
+
+.voltar:hover {
+    color: var(--gold);
+}
+
+@media (max-width: 500px) {
+
+    .login-box {
+        padding: 27px;
+        border-radius: 16px;
+    }
+
+    .logo img {
+        width: 82px;
+        height: 82px;
+    }
+
+    .logo h1 {
+        font-size: 1rem;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+
+<div class="logo">
+
+    <img
+        src="chuteiradocraque.jpg"
+        alt="Chuteira do Craque"
+    >
+
+    <h1>
+        CHUTEIRA DO CRAQUE
+    </h1>
+
+    <p>
+        Painel administrativo da loja
+    </p>
+
+</div>
+
+
+<div class="admin-badge">
+
+    🔐 Acesso administrativo
+
+</div>
+
+
+<div id="mensagem"></div>
+
+
+<form id="formLogin">
+
+    <div class="field">
+
+        <label>
+            E-mail administrativo
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Digite seu e-mail"
+            autocomplete="username"
+            required
+        >
+
+    </div>
+
+
+    <div class="field">
+
+        <label>
+            Senha
+        </label>
+
+        <input
+            type="password"
+            id="senha"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+            required
+        >
+
+    </div>
+
+
+    <button
+        class="btn"
+        id="btnLogin"
+        type="submit"
+    >
+
+        🔐 Entrar no painel
+
+    </button>
+
+</form>
+
+
+<div class="security-info">
+
+    🔒 Área restrita aos administradores.
+
+    <br>
+
+    <span>
+        Autenticação protegida pelo Supabase.
+    </span>
+
+</div>
+
+
+<a
+    href="index.html"
+    class="voltar"
+>
+
+    ← Voltar para a loja
+
+</a>
+
+
+</div>
+
+<script>
+
+const SUPABASE_URL =
+    "https://nrzhoxcdyavuldbzglmk.supabase.co";
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_9Zeux0GrtAw88zekscSbxg_KcyZIn2T";
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+const formLogin =
+    document.getElementById(
+        "formLogin"
+    );
+
+const email =
+    document.getElementById(
+        "email"
+    );
+
+const senha =
+    document.getElementById(
+        "senha"
+    );
+
+const btnLogin =
+    document.getElementById(
+        "btnLogin"
+    );
+
+const mensagem =
+    document.getElementById(
+        "mensagem"
+    );
+
+
+function mostrarMensagem(
+    texto,
+    tipo
+) {
+
+    mensagem.className = "";
+
+    mensagem.textContent =
+        texto;
+
+    mensagem.classList.add(
+        tipo
+    );
+
+}
+
+
+formLogin.addEventListener(
+    "submit",
+    async function(evento) {
+
+        evento.preventDefault();
+
+        btnLogin.disabled = true;
+
+        btnLogin.textContent =
+            "⏳ Verificando...";
+
+        mensagem.className = "";
+
+        try {
+
+            const emailDigitado =
+                email.value.trim();
+
+            const senhaDigitada =
+                senha.value;
+
+
+            const {
+                data,
+                error
+            } =
+                await supabaseClient.auth
+                    .signInWithPassword({
+
+                        email:
+                            emailDigitado,
+
+                        password:
+                            senhaDigitada
+
+                    });
+
+
+            if (error) {
+
+                throw error;
+
+            }
+
+
+            if (!data.user) {
+
+                throw new Error(
+                    "Não foi possível autenticar o administrador."
+                );
+
+            }
+
+
+            mostrarMensagem(
+                "✅ Acesso autorizado! Entrando no painel...",
+                "sucesso"
+            );
+
+
+            setTimeout(
+                () => {
+
+                    window.location.href =
+                        "adm.html";
+
+                },
+                500
+            );
+
+        }
+
+        catch (erro) {
+
+            console.error(
+                erro
+            );
+
+            mostrarMensagem(
+                "❌ E-mail ou senha incorretos.",
+                "erro"
+            );
+
+            btnLogin.disabled =
+                false;
+
+            btnLogin.textContent =
+                "🔐 Entrar no painel";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>

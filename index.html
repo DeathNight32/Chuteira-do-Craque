@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Chuteira do Craque | Futebol & Estilo</title>
+
+<link
+    rel="icon"
+    href="chuteiradocraque.jpg"
+    type="image/jpeg"
+>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+
+    scroll-behavior: smooth;
+
+}
+
+
+:root {
+
+    --gold: #d4af37;
+
+    --gold-light: #f2d675;
+
+    --gold-dark: #a88720;
+
+    --black: #050505;
+
+    --dark: #080808;
+
+    --dark-2: #0d0d0d;
+
+    --dark-3: #111111;
+
+    --border: #292929;
+
+    --white: #ffffff;
+
+    --text: #dddddd;
+
+    --muted: #777777;
+
+    --green: #25d366;
+
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background: var(--black);
+
+    color: var(--white);
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+header {
+
+    min-height: 430px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 50px 20px;
+
+    background:
+
+        linear-gradient(
+            rgba(0,0,0,.72),
+            rgba(0,0,0,.93)
+        ),
+
+        url("chuteira-banner.jpg")
+        center/cover no-repeat;
+
+    border-bottom:
+        1px solid
+        rgba(212,175,55,.55);
+
+}
+
+
+header::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            rgba(212,175,55,.13),
+            transparent 55%
+        );
+
+    pointer-events: none;
+
+}
+
+
+.logo {
+
+    position: relative;
+
+    width: 190px;
+
+    height: 190px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border:
+        3px solid
+        var(--gold);
+
+    box-shadow:
+
+        0 0 25px
+        rgba(212,175,55,.35),
+
+        0 0 70px
+        rgba(212,175,55,.12);
+
+    margin-bottom: 25px;
+
+}
+
+
+header h1 {
+
+    position: relative;
+
+    color: var(--gold);
+
+    font-size:
+        clamp(
+            2.2rem,
+            6vw,
+            4.3rem
+        );
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: 4px;
+
+    margin-bottom: 12px;
+
+}
+
+
+header p {
+
+    position: relative;
+
+    color: #ddd;
+
+    font-size: 1rem;
+
+    letter-spacing: 2px;
+
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+nav {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 18px 20px;
+
+    background:
+        rgba(5,5,5,.95);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-bottom:
+        1px solid
+        rgba(212,175,55,.3);
+
+}
+
+
+nav a {
+
+    position: relative;
+
+    color: #aaa;
+
+    text-decoration: none;
+
+    font-size: .78rem;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+
+}
+
+
+nav a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    bottom: -7px;
+
+    width: 0;
+
+    height: 2px;
+
+    background:
+        var(--gold);
+
+    transition: .3s;
+
+}
+
+
+nav a:hover {
+
+    color:
+        var(--gold);
+
+}
+
+
+nav a:hover::after {
+
+    width: 100%;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    min-height: 560px;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    padding:
+        70px 8%;
+
+    background:
+
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.96),
+            rgba(0,0,0,.55),
+            rgba(0,0,0,.90)
+        ),
+
+        url("chuteira-banner.jpg")
+        center/cover no-repeat;
+
+}
+
+
+.hero-content {
+
+    max-width: 680px;
+
+}
+
+
+.hero small {
+
+    color:
+        var(--gold);
+
+    font-weight: bold;
+
+    letter-spacing: 4px;
+
+    text-transform: uppercase;
+
+    font-size: .75rem;
+
+}
+
+
+.hero h2 {
+
+    font-size:
+        clamp(
+            2.7rem,
+            6vw,
+            5.5rem
+        );
+
+    line-height: .95;
+
+    margin:
+        20px 0;
+
+    text-transform: uppercase;
+
+    font-weight: 900;
+
+}
+
+
+.hero h2 span {
+
+    color:
+        var(--gold);
+
+}
+
+
+.hero p {
+
+    max-width: 570px;
+
+    color: #bbb;
+
+    font-size: 1.05rem;
+
+    line-height: 1.8;
+
+    margin-bottom: 30px;
+
+}
+
+
+.btn {
+
+    display: inline-block;
+
+    padding:
+        15px 30px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--gold-light),
+            var(--gold)
+        );
+
+    color: #000;
+
+    text-decoration: none;
+
+    text-transform: uppercase;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    border-radius: 6px;
+
+    transition: .3s;
+
+}
+
+
+.btn:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(212,175,55,.25);
+
+}
+
+
+/* =====================================================
+   PRODUTOS
+===================================================== */
+
+.produtos {
+
+    padding:
+        90px 6%
+        110px;
+
+    background:
+
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(212,175,55,.07),
+            transparent 35%
+        ),
+
+        #050505;
+
+}
+
+
+/* =====================================================
+   TÍTULO PRINCIPAL
+===================================================== */
+
+.titulo {
+
+    text-align: center;
+
+    margin-bottom: 25px;
+
+}
+
+
+.titulo small {
+
+    display: block;
+
+    color:
+        var(--gold);
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    font-size: .72rem;
+
+    font-weight: bold;
+
+}
+
+
+.titulo h2 {
+
+    margin-top: 10px;
+
+    font-size:
+        clamp(
+            2rem,
+            4vw,
+            2.8rem
+        );
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+}
+
+
+.linha {
+
+    width: 60px;
+
+    height: 3px;
+
+    background:
+        var(--gold);
+
+    margin:
+        15px auto 0;
+
+}
+
+
+/* =====================================================
+   CATEGORIAS
+===================================================== */
+
+.categorias-loja {
+
+    width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin:
+        35px auto
+        55px;
+
+}
+
+
+/* =====================================================
+   TÍTULO CATEGORIAS
+===================================================== */
+
+.titulo-categorias {
+
+    color:
+        var(--gold);
+
+    font-size: .78rem;
+
+    font-weight: 900;
+
+    text-transform: uppercase;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* =====================================================
+   BOTÕES DAS CATEGORIAS
+===================================================== */
+
+.categorias-botoes {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+
+.category-btn {
+
+    padding:
+        12px 19px;
+
+    color: #aaa;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #111,
+            #090909
+        );
+
+    border:
+        1px solid
+        #303030;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    font-size: .78rem;
+
+    font-weight: bold;
+
+    transition:
+        .3s ease;
+
+}
+
+
+.category-btn:hover {
+
+    color:
+        #fff;
+
+    border-color:
+        rgba(212,175,55,.65);
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.category-btn.ativo {
+
+    color: #000;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--gold-light),
+            var(--gold)
+        );
+
+    border-color:
+        var(--gold);
+
+    box-shadow:
+        0 5px 20px
+        rgba(212,175,55,.15);
+
+}
+
+
+/* =====================================================
+   RESULTADO
+===================================================== */
+
+.resultado-info {
+
+    max-width: 1200px;
+
+    margin:
+        0 auto
+        20px;
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+}
+
+
+.resultado-info h3 {
+
+    font-size: 1.1rem;
+
+}
+
+
+.resultado-info span {
+
+    color:
+        #666;
+
+    font-size: .72rem;
+
+}
+
+
+/* =====================================================
+   GRID DE PRODUTOS
+===================================================== */
+
+#produtos-dinamicos {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 28px;
+
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.produto-dinamico {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            #121212,
+            #090909
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    border-radius: 14px;
+
+    cursor: pointer;
+
+    transition:
+
+        transform .35s,
+        border-color .35s,
+        box-shadow .35s;
+
+}
+
+
+.produto-dinamico:hover {
+
+    transform:
+        translateY(-8px);
+
+    border-color:
+        rgba(212,175,55,.65);
+
+    box-shadow:
+
+        0 20px 50px
+        rgba(0,0,0,.55),
+
+        0 0 25px
+        rgba(212,175,55,.06);
+
+}
+
+
+/* =====================================================
+   IMAGEM
+===================================================== */
+
+.produto-dinamico-img {
+
+    height: 290px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    overflow: hidden;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #181818,
+            #080808
+        );
+
+}
+
+
+.produto-dinamico-img img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 20px;
+
+    transition: .45s;
+
+}
+
+
+.produto-dinamico:hover
+.produto-dinamico-img img {
+
+    transform:
+        scale(1.07);
+
+}
+
+
+/* =====================================================
+   CATEGORIA DO PRODUTO
+===================================================== */
+
+.produto-categoria {
+
+    position: absolute;
+
+    top: 13px;
+
+    left: 13px;
+
+    padding:
+        6px 11px;
+
+    color:
+        var(--gold);
+
+    background:
+        rgba(0,0,0,.82);
+
+    border:
+        1px solid
+        rgba(212,175,55,.35);
+
+    border-radius: 20px;
+
+    font-size: .6rem;
+
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    z-index: 2;
+
+}
+
+
+/* =====================================================
+   INFORMAÇÕES
+===================================================== */
+
+.produto-dinamico-info {
+
+    padding: 23px;
+
+}
+
+
+.produto-dinamico-info h3 {
+
+    color:
+        #fff;
+
+    font-size: 1.15rem;
+
+    line-height: 1.35;
+
+    margin-bottom: 10px;
+
+}
+
+
+.produto-dinamico-info p {
+
+    color:
+        #777;
+
+    font-size: .78rem;
+
+    line-height: 1.6;
+
+    min-height: 38px;
+
+}
+
+
+.produto-dinamico-preco {
+
+    display: block;
+
+    margin:
+        18px 0;
+
+    color:
+        var(--gold);
+
+    font-size: 1.45rem;
+
+    font-weight: 900;
+
+}
+
+
+/* =====================================================
+   BOTÃO VER PRODUTO
+===================================================== */
+
+.produto-dinamico-btn {
+
+    display: block;
+
+    text-align: center;
+
+    padding: 13px;
+
+    color:
+        var(--gold);
+
+    border:
+        1px solid
+        var(--gold);
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    text-transform: uppercase;
+
+    font-size: .72rem;
+
+    font-weight: 900;
+
+    letter-spacing: 1px;
+
+    transition: .3s;
+
+}
+
+
+.produto-dinamico-btn:hover {
+
+    color:
+        #000;
+
+    background:
+        var(--gold);
+
+}
+
+
+/* =====================================================
+   SEM PRODUTOS
+===================================================== */
+
+.sem-produtos {
+
+    grid-column:
+        1 / -1;
+
+    padding:
+        80px 20px;
+
+    text-align: center;
+
+    color:
+        #666;
+
+}
+
+
+.sem-produtos strong {
+
+    display: block;
+
+    color:
+        #aaa;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =====================================================
+   WHATSAPP
+===================================================== */
+
+.whatsapp {
+
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    width: 60px;
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+        var(--green);
+
+    border-radius: 50%;
+
+    z-index: 9999;
+
+    box-shadow:
+        0 8px 30px
+        rgba(37,211,102,.3);
+
+    transition: .3s;
+
+}
+
+
+.whatsapp:hover {
+
+    transform:
+        scale(1.1);
+
+    box-shadow:
+        0 10px 40px
+        rgba(37,211,102,.5);
+
+}
+
+
+.whatsapp img {
+
+    width: 32px;
+
+    height: 32px;
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+
+    padding:
+        55px 20px
+        30px;
+
+    text-align: center;
+
+    background:
+        #000;
+
+    border-top:
+        1px solid
+        rgba(212,175,55,.4);
+
+}
+
+
+footer h3 {
+
+    color:
+        var(--gold);
+
+    font-size: 1.5rem;
+
+    margin-bottom: 10px;
+
+}
+
+
+footer p {
+
+    color:
+        #666;
+
+    font-size: .8rem;
+
+    line-height: 1.7;
+
+}
+
+
+footer span {
+
+    color:
+        var(--gold);
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================================
+   LOGIN ADMIN DISCRETO
+===================================================== */
+
+.admin-login {
+
+    display: inline-block;
+
+    margin-top: 18px;
+
+    color:
+        #333;
+
+    text-decoration: none;
+
+    font-size: .6rem;
+
+    transition: .3s;
+
+}
+
+
+.admin-login:hover {
+
+    color:
+        var(--gold);
+
+}
+
+
+/* =====================================================
+   RESPONSIVO
+===================================================== */
+
+@media (max-width: 950px) {
+
+    #produtos-dinamicos {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    header {
+
+        min-height: 360px;
+
+    }
+
+
+    .logo {
+
+        width: 145px;
+
+        height: 145px;
+
+    }
+
+
+    nav {
+
+        gap: 18px;
+
+        flex-wrap: wrap;
+
+    }
+
+
+    nav a {
+
+        font-size: .68rem;
+
+    }
+
+
+    .hero {
+
+        min-height: 470px;
+
+        padding:
+            55px 25px;
+
+    }
+
+
+    .hero h2 {
+
+        font-size: 3rem;
+
+    }
+
+
+    #produtos-dinamicos {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .categorias-botoes {
+
+        padding:
+            0 10px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    header h1 {
+
+        font-size: 1.8rem;
+
+        letter-spacing: 2px;
+
+    }
+
+
+    header p {
+
+        font-size: .8rem;
+
+    }
+
+
+    .produtos {
+
+        padding:
+            65px 15px
+            80px;
+
+    }
+
+
+    .titulo h2 {
+
+        font-size: 2rem;
+
+    }
+
+
+    .categorias-botoes {
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 8px;
+
+        width: 100%;
+
+    }
+
+
+    .category-btn {
+
+        width: 100%;
+
+        padding:
+            12px 5px;
+
+    }
+
+
+    .produto-dinamico-img {
+
+        height: 270px;
+
+    }
+
+
+    .resultado-info {
+
+        padding:
+            0 5px;
+
+    }
+
+
+    .whatsapp {
+
+        width: 55px;
+
+        height: 55px;
+
+        right: 18px;
+
+        bottom: 18px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header>
+
+    <img
+        src="chuteiradocraque.jpg"
+        alt="Logo Chuteira do Craque"
+        class="logo"
+    >
+
+    <h1>
+        Chuteira do Craque
+    </h1>
+
+    <p>
+        Estilo dentro e fora do jogo.
+    </p>
+
+</header>
+
+
+<!-- =====================================================
+     NAV
+===================================================== -->
+
+<nav>
+
+    <a href="#">
+        Início
+    </a>
+
+    <a href="#produtos">
+        Produtos
+    </a>
+
+    <a href="#categorias">
+        Categorias
+    </a>
+
+    <a href="contato.html">
+        Contato
+    </a>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <small>
+            Chuteira do Craque
+        </small>
+
+        <h2>
+
+            Vista seu jogo.<br>
+
+            <span>
+                Domine o campo.
+            </span>
+
+        </h2>
+
+        <p>
+
+            Encontre chuteiras e produtos esportivos
+            para quem não abre mão de performance,
+            conforto e estilo.
+
+        </p>
+
+        <a
+            href="#produtos"
+            class="btn"
+        >
+
+            Ver produtos
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PRODUTOS
+===================================================== -->
+
+<section
+    class="produtos"
+    id="produtos"
+>
+
+
+    <!-- =================================================
+         TÍTULO
+    ================================================== -->
+
+    <div class="titulo">
+
+        <small>
+            Escolha seu equipamento
+        </small>
+
+        <h2>
+            Nossos produtos
+        </h2>
+
+        <div class="linha"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         CATEGORIAS
+    ================================================== -->
+
+    <div
+        class="categorias-loja"
+        id="categorias"
+    >
+
+        <div class="titulo-categorias">
+
+            Categorias
+
+        </div>
+
+
+        <div class="categorias-botoes">
+
+
+            <button
+                class="category-btn ativo"
+                data-categoria="Todos"
+            >
+
+                🏆 Todos
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-categoria="Campo"
+            >
+
+                ⚽ Campo
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-categoria="Society"
+            >
+
+                🥅 Society
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-categoria="Futsal"
+            >
+
+                🏟️ Futsal
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-categoria="Infantil"
+            >
+
+                👦 Infantil
+
+            </button>
+
+
+            <button
+                class="category-btn"
+                data-categoria="Casual"
+            >
+
+                👟 Casual
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         RESULTADO
+    ================================================== -->
+
+    <div class="resultado-info">
+
+        <h3>
+            Produtos disponíveis
+        </h3>
+
+        <span id="contador">
+            0 produtos
+        </span>
+
+    </div>
+
+
+    <!-- =================================================
+         PRODUTOS DINÂMICOS
+    ================================================== -->
+
+    <div
+        id="produtos-dinamicos"
+    >
+
+        <div class="sem-produtos">
+
+            ⏳ Carregando produtos...
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =====================================================
+     WHATSAPP
+===================================================== -->
+
+<a
+    href="contato.html"
+    class="whatsapp"
+    aria-label="Contato"
+>
+
+    <img
+        src="whats.png"
+        alt="WhatsApp"
+    >
+
+</a>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <h3>
+        Chuteira do Craque
+    </h3>
+
+    <p>
+        Estilo dentro e fora do jogo.
+    </p>
+
+    <br>
+
+    <p>
+
+        © 2026
+
+        <span>
+            Chuteira do Craque
+        </span>
+
+        — Todos os direitos reservados.
+
+    </p>
+
+
+    <!-- LOGIN ADMIN -->
+
+    <a
+        href="login.html"
+        class="admin-login"
+        title="Área administrativa"
+    >
+
+        Área administrativa
+
+    </a>
+
+</footer>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+
+/* =====================================================
+   SUPABASE
+===================================================== */
+
+const SUPABASE_URL =
+    "https://nrzhoxcdyavuldbzglmk.supabase.co";
+
+
+const SUPABASE_ANON_KEY =
+    "sb_publishable_9Zeux0GrtAw88zekscSbxg_KcyZIn2T";
+
+
+const supabaseClient =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+
+/* =====================================================
+   CONFIGURAÇÕES
+===================================================== */
+
+const TABELA =
+    "produtos chuteira do craque";
+
+
+let produtos = [];
+
+let categoriaAtual =
+    "Todos";
+
+
+/* =====================================================
+   ELEMENTOS
+===================================================== */
+
+const container =
+    document.getElementById(
+        "produtos-dinamicos"
+    );
+
+
+const contador =
+    document.getElementById(
+        "contador"
+    );
+
+
+/* =====================================================
+   ESCAPAR HTML
+===================================================== */
+
+function escapeHTML(valor) {
+
+    return String(
+        valor ?? ""
+    )
+
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+
+    .replace(
+        /</g,
+        "&lt;"
+    )
+
+    .replace(
+        />/g,
+        "&gt;"
+    )
+
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+
+}
+
+
+/* =====================================================
+   FORMATAR PREÇO
+===================================================== */
+
+function formatarPreco(preco) {
+
+    if (
+
+        preco === null ||
+
+        preco === undefined ||
+
+        preco === ""
+
+    ) {
+
+        return "Consulte o preço";
+
+    }
+
+
+    return Number(
+        preco
+    ).toLocaleString(
+        "pt-BR",
+        {
+
+            style: "currency",
+
+            currency: "BRL"
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   OBTER IMAGEM
+===================================================== */
+
+function obterImagem(produto) {
+
+
+    if (
+
+        Array.isArray(
+            produto.imagens
+        )
+
+        &&
+
+        produto.imagens.length
+
+    ) {
+
+        return produto.imagens[0];
+
+    }
+
+
+    if (
+        produto.imagem
+    ) {
+
+        return produto.imagem;
+
+    }
+
+
+    return "chuteiradocraque.jpg";
+
+}
+
+
+/* =====================================================
+   NORMALIZAR CATEGORIA
+===================================================== */
+
+function normalizarCategoria(
+    categoria
+) {
+
+    return String(
+        categoria || ""
+    )
+    .trim()
+    .toLowerCase();
+
+}
+
+
+/* =====================================================
+   FILTRAR PRODUTOS
+===================================================== */
+
+function obterProdutosFiltrados() {
+
+    return produtos.filter(
+        produto => {
+
+            const categoriaProduto =
+                normalizarCategoria(
+                    produto.categoria
+                );
+
+
+            const categoriaSelecionada =
+                normalizarCategoria(
+                    categoriaAtual
+                );
+
+
+            return (
+
+                categoriaAtual ===
+                "Todos"
+
+                ||
+
+                categoriaProduto ===
+                categoriaSelecionada
+
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   RENDERIZAR PRODUTOS
+===================================================== */
+
+function renderizarProdutos() {
+
+    const filtrados =
+        obterProdutosFiltrados();
+
+
+    contador.textContent =
+
+        `${filtrados.length} ${
+            filtrados.length === 1
+                ? "produto"
+                : "produtos"
+        }`;
+
+
+    container.innerHTML = "";
+
+
+    if (
+        filtrados.length === 0
+    ) {
+
+        container.innerHTML = `
+
+            <div
+                class="sem-produtos"
+            >
+
+                <strong>
+                    😕 Nenhum produto encontrado
+                </strong>
+
+                Não existem produtos
+                nesta categoria no momento.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    filtrados.forEach(
+        produto => {
+
+            criarProduto(
+                produto
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   CRIAR CARD
+===================================================== */
+
+function criarProduto(produto) {
+
+
+    const card =
+        document.createElement(
+            "article"
+        );
+
+
+    card.className =
+        "produto-dinamico";
+
+
+    const imagem =
+        obterImagem(
+            produto
+        );
+
+
+    const categoria =
+        produto.categoria ||
+        "Produto";
+
+
+    const descricao =
+        produto.descricao ||
+
+        "Produto selecionado pela Chuteira do Craque.";
+
+
+    const nome =
+        produto.nome ||
+        "Produto";
+
+
+    const id =
+        produto.id;
+
+
+    card.innerHTML = `
+
+        <div
+            class="produto-dinamico-img"
+        >
+
+            <img
+                src="${escapeHTML(imagem)}"
+
+                alt="${escapeHTML(nome)}"
+
+                loading="lazy"
+
+                onerror="
+                    this.src='chuteiradocraque.jpg';
+                "
+            >
+
+        </div>
+
+
+        <span
+            class="produto-categoria"
+        >
+
+            ${escapeHTML(
+                categoria
+            )}
+
+        </span>
+
+
+        <div
+            class="produto-dinamico-info"
+        >
+
+            <h3>
+
+                ${escapeHTML(
+                    nome
+                )}
+
+            </h3>
+
+
+            <p>
+
+                ${escapeHTML(
+                    descricao
+                )}
+
+            </p>
+
+
+            <span
+                class="produto-dinamico-preco"
+            >
+
+                ${formatarPreco(
+                    produto.preco
+                )}
+
+            </span>
+
+
+            <a
+                href="produto.html?id=${encodeURIComponent(id)}"
+
+                class="produto-dinamico-btn"
+            >
+
+                Ver produto
+
+            </a>
+
+        </div>
+
+    `;
+
+
+    container.appendChild(
+        card
+    );
+
+}
+
+
+/* =====================================================
+   CATEGORIAS
+===================================================== */
+
+document
+    .querySelectorAll(
+        ".category-btn"
+    )
+    .forEach(
+        botao => {
+
+            botao.addEventListener(
+                "click",
+                function () {
+
+
+                    document
+                        .querySelectorAll(
+                            ".category-btn"
+                        )
+                        .forEach(
+                            item => {
+
+                                item.classList.remove(
+                                    "ativo"
+                                );
+
+                            }
+                        );
+
+
+                    this.classList.add(
+                        "ativo"
+                    );
+
+
+                    categoriaAtual =
+                        this.dataset.categoria;
+
+
+                    renderizarProdutos();
+
+                }
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   CARREGAR PRODUTOS
+===================================================== */
+
+async function carregarProdutos() {
+
+
+    container.innerHTML = `
+
+        <div
+            class="sem-produtos"
+        >
+
+            ⏳ Carregando produtos...
+
+        </div>
+
+    `;
+
+
+    try {
+
+
+        const {
+            data,
+            error
+        } = await supabaseClient
+
+            .from(
+                TABELA
+            )
+
+            .select("*")
+
+            .order(
+                "id",
+                {
+                    ascending:
+                        false
+                }
+            );
+
+
+        if (
+            error
+        ) {
+
+            throw error;
+
+        }
+
+
+        produtos =
+            data || [];
+
+
+        renderizarProdutos();
+
+
+    }
+
+    catch (
+        erro
+    ) {
+
+
+        console.error(
+            "Erro Supabase:",
+            erro
+        );
+
+
+        container.innerHTML = `
+
+            <div
+                class="sem-produtos"
+            >
+
+                <strong>
+                    ❌ Erro ao carregar produtos
+                </strong>
+
+                ${escapeHTML(
+                    erro.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   INICIAR
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+
+        carregarProdutos();
+
+    }
+);
+
+</script>
+
+
+</body>
+
+</html>
